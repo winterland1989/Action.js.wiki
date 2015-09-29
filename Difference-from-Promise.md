@@ -21,7 +21,7 @@ new Action(function(cb){
 .go()
 ```
 
-Above code will throw an `Error`, because `go` will not return a new `Action`, thus it will break the chain, but what if we want to fire an `Action` before we add callback to it? Let's meet the `Action.freeze`:
+Above code will throw an `Error`, because `go` will not return a new `Action`, thus it will break the chain, but what if we want to fire an `Action` and return a new `Action` so we can continue adding callbacks to the chain? Let's meet the `Action.freeze`:
 
 ```js
 Action.freeze = function(action) {
