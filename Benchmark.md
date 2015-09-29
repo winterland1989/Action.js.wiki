@@ -34,8 +34,6 @@ init time:  2ms
 total time: 1437ms
 memory:     rss - 137mb | heapTotal - 117mb | heapUsed - 87mb
 
-Sequence run async operation 1000 times:
-
 Bluebird v2.9.34
 init time:  0ms
 total time: 1456ms
@@ -51,6 +49,10 @@ Node v4.1.1
 OS   darwin
 Arch x64
 CPU  Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz
+```
+
+```shell
+$ coffee test/bench.coffee
 
 Sequence run sync operation 100000 times:
 
@@ -77,8 +79,6 @@ Native v2.9.34
 init time:  0ms
 total time: 1436ms
 memory:     rss - 150mb | heapTotal - 123mb | heapUsed - 104mb
-
-Sequence run async operation 1000 times:
 
 Bluebird v2.9.34
 init time:  1ms
