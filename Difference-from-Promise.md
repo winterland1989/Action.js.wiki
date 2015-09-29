@@ -90,7 +90,7 @@ oneCPS f = f 1
 oneCPS (+1)
 -- 2
 ```
-Everytime we make something with type `(a -> r) -> r` from something with type `a`, this is called [CPS transfrom](https://en.wikipedia.org/wiki/Continuation-passing_style), async function in javascript is exactly the same:
+Everytime we make something with type `(a -> r) -> r` from something with type `a`, we make a [CPS transfrom](https://en.wikipedia.org/wiki/Continuation-passing_style), async function in javascript is exactly the same:
 
 ```js
 var file = readfileSync('data.txt')
@@ -103,7 +103,7 @@ fileCPS(function(data){
 })
 ```
 
-Now haskell use `ConT` monad to wrap function with `(a -> r) -> r` type, and note how `fmap` and `>>=` words for `ConT`:
+In haskell use `ConT` monad to wrap function with `(a -> r) -> r` type, note how `fmap` and `>>=` works for `ConT`:
 
 ```haskell
 instance Functor (ContT r m) where
