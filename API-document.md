@@ -2,7 +2,8 @@ Class Action
 ============
 
 function Action(action :: cb -> a)
------------------------
+----------------------------------
+
 Wrap an sync or async action inside an `Action`, the `action` should be a function that receive a `cb`, and give `cb` a value or an `Error` to be passed to downstream.
 
 ```js
@@ -17,9 +18,10 @@ var readFileAction = new Action(
         });
     }
 );
+```
 
 Action.prototype._go(cb :: a -> b)
-------------------------
+----------------------------------
 Fire an `Action` with given `cb`(not next tick), `cb` will receive the value produced by `Action`, no matter it's a `Error` or not.
 
 Action.prototype._next(cb)
