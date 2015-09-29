@@ -44,15 +44,15 @@ Action.js v1.0.0
 init time:  0ms
 total time: 1407ms
 memory:     rss - 137mb | heapTotal - 117mb | heapUsed - 92mb
+```
+
+```shell
+$ coffee test/bench.coffee
 
 Node v4.1.1
 OS   darwin
 Arch x64
 CPU  Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz
-```
-
-```shell
-$ coffee test/bench.coffee
 
 Sequence run sync operation 100000 times:
 
