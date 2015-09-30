@@ -171,9 +171,11 @@ Now it's clear, you can't retry a `Promise`, since a `Promise` just resolve once
 
 That's why i seperate `Action.freeze`, most of the time, you don't need such a strict behavior, all you want is building a callback chain with proper error handling. So with `Action`:
 
-+ you can run the `Action` when you want to, it won't be scheduled to nextTick.
++ You can run the `Action` when you want to, it won't be scheduled to nextTick.
 
-+ you can run any times you want, you can even return `Action` itself inside its `next` to do recursive action.
++ You can run any times you want, you can even return `Action` itself inside its `next` to do recursive action.
+
++ With `Action.freeze`, you get both of the world.
 
 Different cost
 --------------
