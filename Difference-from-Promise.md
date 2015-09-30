@@ -137,14 +137,14 @@ The code above will retry `readFile` `fileA` at most 3 times, the `retry` functi
 
 ```js
 Promise.retry = function(times, promiseFn) {
-    var p;
-    return p = promiseFn().catch(function(e) {
-        if (times-- !== 0) {
-            return promiseFn();
-        } else {
-            throw new Error('RETRY_ERROR: Retry limit reached');
-            // or use Promise.reject
-        }
+    var p = promiseFn()
+    while(times--){
+        // every time we failed, we use promiseFn to create a new Promise
+        p = p.catch(promiseFn);
+    }
+    return p.catch(function(e) {
+        throw new Error('RETRY_ERROR: Retry limit reached');
+        // or use Promise.reject
     });
 };
 
