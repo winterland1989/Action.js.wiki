@@ -7,8 +7,6 @@ After reading [introduction](http://winterland1989.github.io/Action.js) to `Acti
 new Action(function(cb){
     readFile('fileA', function(err, data){
         if (err){
-            // see how to pass an Error to downstream
-            // not reject, not throw, just pass it on, let it go
             cb(err);
         }else{
 
@@ -67,11 +65,173 @@ Action.freeze = function(action) {
 
 In another word, `Action.freeze` add `Promise` semantics to an `Action`.
 
+```js
+fileAFreezed = Action.freeze(new Action(function(cb){
+    readFile('fileA', function(err, data){
+        if (err){
+            cb(err);
+        }else{
+
+            cb(data);
+        }
+    });
+}))
+
+// at this point, 'fileA' is already been reading
+// before reading is complete, processA will be saved in an Array
+fileAFreezed
+.next(processA)
+.go()
+
+...
+
+// once `fileA` are read, any further callbacks will get the same fileA immediately
+fileAFreezed
+.next(processB)
+.go()
+```
+
 Why not add `Action.prototype.freeze()` so we can chain it, you may ask. The answer is, this's where i think `Promise` went wrong, most of the time we don't need to be that stict, creating internal state and arrays just to throw them away after using, use `Action.freeze` will
 
 + Encourage user write more lazy code.
 
 + Make a memorized `Action` explicit.
+
+Different semantics
+-------------------
+
+From `Action.freeze`, we get a big picture how `Action` and `Promise` differ, let's check another example from FAQ;
+
+```js
+Action.retry = function(times, action) {
+    var a;
+    return a = action.guard(function(e) {
+        if (times-- !== 0) {
+            // see how we reuse a here
+            return a;
+        } else {
+            return new Error('RETRY_ERROR: Retry limit reached');
+        }
+    });
+};
+
+Action.retry(3, new Action(function(cb){
+    readFile('fileA', function(err, data){
+        if (err){
+            cb(err);
+        }else{
+
+            cb(data);
+        }
+    });
+}))
+.next(processA)
+.guard(function(e){
+    if (e.message.indexOf('RETRY_ERROR'))
+        console.log('Retry read fileA failed after 3 times');
+})
+.go()
+```
+
+The code above will retry `readFile` `fileA` at most 3 times, the `retry` function recursively return `Action` `a` to perform the same action. Now consider how to do it using `Promise`:
+
+```js
+Promise.retry = function(times, promiseFn) {
+    var p;
+    return p = promiseFn().catch(function(e) {
+        if (times-- !== 0) {
+            return promiseFn();
+        } else {
+            throw new Error('RETRY_ERROR: Retry limit reached');
+            // or use Promise.reject
+        }
+    });
+};
+
+Promise.retry(3, function(){
+    return new Promise(function(resolve, reject){
+        readFile('fileA', function(err, data){
+            if (err){
+                reject(err);
+            }else{
+
+                resolve(data);
+            }
+        });
+    }) 
+}
+.then(processA)
+.catch(function(e){
+    if (e.message.indexOf('RETRY_ERROR'))
+        console.log('Retry read fileA failed after 3 times');
+})
+```
+
+Now it's clear, you can't retry a `Promise`, since a `Promise` just resolve once, you have no way to reuse it, so we use a `PromiseFn()` to make a new `Promise` everytime.  This means every retry you have to creating a internal state, array, etc and throw them away when they finish.
+
+That's why i seperate `Action.freeze`, most of the time, you don't need such a strict behavior, all you want is building a callback chain with proper error handling. So with `Action`:
+
++ you can run the `Action` when you want to, it won't be scheduled to nextTick.
+
++ you can run any times you want, you can even return `Action` itself inside its `next` to do recursive action.
+
+Different cost
+--------------
+Let's use a simple `Promise` without `reject` as an example from [Q](https://github.com/kriskowal/q/blob/v1/design/q4.js)
+
+```js
+var isPromise = function (value) {
+    return value && typeof value.then === "function";
+};
+
+var defer = function () {
+    var pending = [], value;
+    return {
+        resolve: function (_value) {
+            if (pending) {
+                value = ref(_value); // values wrapped in a promise
+                for (var i = 0, ii = pending.length; i < ii; i++) {
+                    var callback = pending[i];
+                    value.then(callback); // then called instead
+                }
+                pending = undefined;
+            }
+        },
+        promise: {
+            then: function (_callback) {
+                var result = defer();
+                // callback is wrapped so that its return
+                // value is captured and used to resolve the promise
+                // that "then" returns
+                var callback = function (value) {
+                    result.resolve(_callback(value));
+                };
+                if (pending) {
+                    pending.push(callback);
+                } else {
+                    value.then(callback);
+                }
+                return result.promise;
+            }
+        }
+    };
+};
+
+var ref = function (value) {
+    if (value && typeof value.then === "function")
+        return value;
+    return {
+        then: function (callback) {
+            return ref(callback(value));
+        }
+    };
+};
+```
+
+Without `reject`, every time you create a `Promise`, you create a internal varible to hold the resolve result, and an Array to hold callbacks.
+That's the same cost when you call `Action.freeze`.
+
+When creating an `Action`, you save the reference of the `go`, that's all, creating `Action` are cheaper.
 
 Action essence
 --------------
