@@ -43,7 +43,8 @@ Action.freeze = function(action) {
                 cb = callbacks[j];
                 cb(_data);
             }
-            return cb = [];
+            // release previous callbacks reference
+            return callbacks = void 0;
         }
     });
     // Return a new `Action` immediately
