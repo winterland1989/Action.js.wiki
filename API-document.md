@@ -192,10 +192,11 @@ Make an AJAX request, opts format:
     // only works with some broswers
     // check https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest
 }
+```
 
 Without setting `responseType`, response are passed as string as it is, so deserialize it if you must, If request failed, error 'REQUEST_ERROR: statusx' will be passed on, `x` is the xhr status, if request didn't finish within given timeout, error 'REQUEST_ERROR: timeout' will be passed on. When `ajax` `Action` are fired, the `xhr` object will be returned without block.
 
-```
+```js
 // send data with urlencoded string
 xhr = Action.ajax
     method: 'POST'
