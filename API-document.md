@@ -151,12 +151,15 @@ Make a JSON with Padding request, if failed, error 'REQUEST_ERROR: error when ma
 When jsonp Action fired with go, the script tag are returned(will be removed from DOM after request finish).
 
 ```js
-script = Action.jsonp
-    url: 'http://jsonplaceholder.typicode.com/posts?' + Action.param
-        userId: 2
-.go (data) ->
-    console.log script
-    console.log data
+var script = Action.jsonp({
+  url: 'http://jsonplaceholder.typicode.com/posts?' + Action.param({
+    userId: 2
+  })
+}).go(function(data) {
+  console.log(script);
+  return console.log(data);
+});
+
 ```
 
 Since the data are already deserialized via the Padding part of JSON with Padding, the data should be a javascript value.
@@ -198,42 +201,47 @@ Without setting `responseType`, response are passed as string as it is, so deser
 
 ```js
 // send data with urlencoded string
-xhr = Action.ajax
-    method: 'POST'
-    url: 'http://jsonplaceholder.typicode.com/posts'
-    data: Action.param
-        what: 3
-.next JSON.parse // all responses are string if no responseType provided
-.go (data) ->
+var xhr = Action.ajax({
+    method: 'POST',
+    url: 'http://jsonplaceholder.typicode.com/posts',
+    data: Action.param({
+      what: 3
+    })
+})
+.next(JSON.parse) // all responses are string if no responseType provided
+.go(function(data) {
     // use xhr object to obtain response headers
-    console.log xhr.getAllResponseHeaders()
-    console.log data
-    cb()
+    console.log(xhr.getAllResponseHeaders());
+    console.log(data);
+});
 
 // send object with json
-xhr = Action.ajax
-    method: 'POST'
-    url: 'http://jsonplaceholder.typicode.com/posts'
-    data:
+var xhr = Action.ajax({
+    method: 'POST',
+    url: 'http://jsonplaceholder.typicode.com/posts',
+    data: {
         foo: 'bar'
+    },
     timeout: 100
-.guard (e) ->
-    console.log e
-    'error handled'
-.go (data) ->
-    console.log data
+}).guard(function(e) {
+    console.log(e);
+    return 'error handled';
+}).go(function(data) {
+    console.log(data);
+});
 
 // send FormData
-f = new FormData()
-f.append('username', 'Chris')
 
-xhr = Action.ajax
-    method: 'POST'
-    url: 'http://jsonplaceholder.typicode.com/posts'
-    data: f
+var f = new FormData();
+var f.append('username', 'Chris');
+
+var xhr = Action.ajax({
+    method: 'POST',
+    url: 'http://jsonplaceholder.typicode.com/posts',
+    data: f,
     // use responseType to auto deserialize data
     responseType: 'json'
-.go (data) ->
-    console.log data
-    cb()
+}).go(function(data) {
+    console.log(data);
+});
 ```
