@@ -22,9 +22,9 @@ var readFileAction = new Action(
 );
 ```
 
-Action.prototype._go(cb :: a -> b)
+Action._go(cb :: a -> b)
 ----------------------------------
-Fire an `Action` with given `cb` immediately(not next tick), `cb` will receive the value produced by `Action`, no matter it's a `Error` or not.
+This is the async action wrapped inside the Action, fire an `Action` immediately by pass a `cb` to it(it will not be delayed to next tick), `cb` will receive the value produced by `Action`, no matter it's a `Error` or not.
 
 Action.prototype._next(cb)
 --------------------------
