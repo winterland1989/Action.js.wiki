@@ -77,8 +77,8 @@ Action.prototype.guard(cb :: Error -> b)
 --------------------------
 Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action` **only if it's an `Error`**,  and the return value of `cb` will be pass to downstream, you can return an `Action` inside the `cb` to insert a new async action.
 
-Safey
-=====
+Safety
+======
 
 Action.safe(err :: Error, fn :: a -> b)
 ---------------------------------------
