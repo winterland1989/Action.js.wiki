@@ -107,7 +107,7 @@ Convert a node style(second argument is a callback with type like (err, data) ->
 
 ```js
 var readFileAction = Action.makeNodeAction(fs.readFile)
-readFileAction('data.txt', encoding: 'utf8')
+readFileAction('data.txt', {encoding: 'utf8'})
 .go(function(data){
     console.log(data); 
 });
