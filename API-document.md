@@ -25,14 +25,14 @@ var readFileAction = new Action(
 
 Action._go(cb :: a -> b)
 ----------------------------------
-`_go` is the async action wrapped inside the Action, fire an `Action` immediately by pass a `cb` to it, and it will not be delayed to next tick, `cb` will receive the value produced by `Action`, no matter it's a `Error` or not.
+`_go` is the async action wrapped inside the Action, fire an `Action` immediately by passing a `cb` to it, it will not delayed to next tick, `cb` will receive the value produced by `Action`, no matter it's a `Error` or not.
 
 If the action function have return value, it will be returned immediately, check `ajax` below that we return the `xhr` object in this way.
 
 ```js
 readFileAction._go(function(data){
     if (data instanceof Error){
-        console.log('Oh, no...')
+        console.log('Oh, no...');
     }else{
         console.log(data);
     }
@@ -41,7 +41,7 @@ readFileAction._go(function(data){
 
 Action.prototype.go(cb :: a -> b)
 ---------------------------------
-Fire an `Action` with given `cb`, `cb` will receive the value produced by `Action` only if it's not an `Error`, otherwise the `Error` will be thrown, leave `cb` empty to ignore the value(`Error` still will be throw), the `Error` is thrown asynchronously, so you can't use normal `catch` to catch it, put a `guard` before `go` instead.
+Fire an `Action` with given `cb`, `cb` will receive the value produced by `Action` only if it's not an `Error`, otherwise the `Error` will be thrown, leave `cb` empty to ignore the value(`Error` still will be throw), the `Error` is thrown asynchronously, so you can't use normal `catch` to catch it, put a `guard` before `go` instead, see below.
 
 If the action function have return value, it will be returned immediately, check `ajax` below that we return the `xhr` object in this way.
 
@@ -82,11 +82,17 @@ Safey
 
 Action.safe(err :: Error, fn :: a -> b)
 ---------------------------------------
-Run fn and return its result if no `Error` occured, otherwise return `err`.
+Return a function that will run fn and return its result if no `Error` occured, otherwise return `err`.
+
+```js
+var FuncMayReturnErr = Action.safe( (new Error 'Error: custom error'), FuncMayThrowErr);
+FuncMayReturnErr(params);
+// If FuncMayThrowErr(params) throw error, we return Error 'Error: custom error'
+```
 
 Action.safeRaw(fn :: a -> b)
 ---------------------------------------
-Run fn and return its result if no `Error` occured, otherwise return the error.
+Return a function that will run fn and return its result if no `Error` occured, otherwise return error.
 
 Helpers to compose `Action`
 ===========================
@@ -94,6 +100,14 @@ Helpers to compose `Action`
 Action.wrap(data :: a)
 ----------------------
 Wrap a value in an `Action`.
+
+```js
+Action.wrap('OK');
+// it's equivalent to
+new Action(function(cb){
+    cb('OK');
+});
+```
 
 Action.freeze(action :: Action)
 ---------------------
@@ -132,11 +146,22 @@ Action.chain([accAction, accAction, accAction])(0)
 
 Action.repeat(n :: Int, action :: Action, stopAtError = false :: Boolean)
 -----------------------------------------------------------------------------
-Repeat `action` `n` times, pass the last `action`'s value to downstream, if `stopAtError` is true, any `Error` will stop the repeating and error will be passed.
+Repeat `action` `n` times, pass the last `action`'s value to downstream, if `stopAtError` is true, any `Error` will stop the repeating and error will be passed, repeat forever if n = -1.
 
 Action.delay(n :: Int, action :: Action)
 ----------------------------------------
 Return an `Action` delay the `action` `n` milliseconds.
+
+```js
+Action.repeat(-1,
+    Action.delay(1000, readFileAction)
+    .next(function(data){
+        console.log(data);
+    })
+)
+.go()
+// now the file will be read every 1 second forever.
+```
 
 Action.retry(n :: Int, action :: Action)
 ----------------------------------------
@@ -149,6 +174,24 @@ Try run `action`, if failed, retry `action` `n` times at most with `delay` milli
 Action.parallel(actions :: [Action], stopAtError = false :: Boolean)
 --------------------------------------------------------------------
 Run action in `actions` array in parallel and collect results in an `Array`, if `stopAtError` is true, stop at `Error` and pass the error, otherwise save the error in the result array.
+
+```js
+Action.parallel([ActionA, ActionB])
+.go(function(datas){
+    console.log(datas[0]); // will be an Error if ActionA return an Error
+    console.log(datas[1]); // will be an Error if ActionB return an Error
+})
+
+Action.parallel([ActionA, ActionB], true)
+.next(function(datas){
+    ...
+    // if ActionA or ActionB return Error, this will be skipped
+})
+.guard(function(e){
+    ...
+})
+.go()
+```
 
 Action.race(actions :: [Action], stopAtError = false :: Boolean)
 ----------------------------------------------------------------
