@@ -165,11 +165,11 @@ Action.repeat(-1,
 
 Action.retry(n :: Int, action :: Action)
 ----------------------------------------
-Try run `action`, if failed, retry `action` `n` times at most, the action will be fired `n + 1` times at most, if all failed, an `Error` `'RETRY_ERROR: Retry limit reached'` will be thrown.
+Try run `action`, if failed, retry `action` `n` times at most, the action will be fired `n + 1` times at most, if all failed, an `Error` `'RETRY_ERROR: Retry limit reached'` will be thrown, retry forever if n == -1.
 
 Action.gapRetry(n :: Int, delay :: Int, action :: Action)
 ---------------------------------------------------------
-Try run `action`, if failed, retry `action` `n` times at most with `delay` milliseconds as interval, the action will be fired `n + 1` times at most, if all failed, an `Error` `'RETRY_ERROR: Retry limit reached'` will be thrown.
+Try run `action`, if failed, retry `action` `n` times at most with `delay` milliseconds as interval, the action will be fired `n + 1` times at most, if all failed, an `Error` `'RETRY_ERROR: Retry limit reached'` will be thrown, retry forever if n == -1.
 
 Action.parallel(actions :: [Action], stopAtError = false :: Boolean)
 --------------------------------------------------------------------
