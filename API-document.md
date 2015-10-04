@@ -28,11 +28,10 @@ This is the async action wrapped inside the Action, fire an `Action` immediately
 
 Action.prototype._next(cb)
 --------------------------
-Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action`, no matter it's an `Error` or not, the return value of `cb` will be pass to downstream, or return an `Action` to insert a new async action.
+Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action`, no matter it's an `Error` or not, the return value of `cb` will be pass to downstream, you can also return an `Action` inside `cb` to insert a new async action into the chain.
 
-Action.prototype.go()
 Action.prototype.go(cb :: a -> b)
-------------------------
+---------------------------------
 Fire an `Action` with given `cb`, `cb` will receive the value produced by `Action` only if it's not an `Error`, otherwise the `Error` will be thrown, leave `cb` empty to ignore the value(`Error` still will be throw), the `Error` is thrown asynchronously, so you can't use normal `catch` to catch it, put a `guard` before `go` instead.
 
 Action.prototype.next(cb :: a -> b)
