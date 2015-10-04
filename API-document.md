@@ -1,13 +1,14 @@
-Class Action
-============
+Core functions
+==============
 
 function Action(go :: cb -> a)
-----------------------------------
+------------------------------
 
-Wrap an sync or async action inside an `Action`, the `go` should be a function that receive a `cb`, and give `cb` a value or an `Error` to be passed to downstream.
+This is the constructor of `Action` which wrap an sync or async action inside, the `go` should be a function that wait for a `cb`, and give `cb` a value or an `Error` sync or async, to be passed to downstream when `Action` are fired.
 
 ```js
 var Action = require('action-js');
+var fs = require('fs');
 
 var readFileAction = new Action(
     function(cb){
@@ -24,23 +25,57 @@ var readFileAction = new Action(
 
 Action._go(cb :: a -> b)
 ----------------------------------
-This is the async action wrapped inside the Action, fire an `Action` immediately by pass a `cb` to it(it will not be delayed to next tick), `cb` will receive the value produced by `Action`, no matter it's a `Error` or not.
+`_go` is the async action wrapped inside the Action, fire an `Action` immediately by pass a `cb` to it, and it will not be delayed to next tick, `cb` will receive the value produced by `Action`, no matter it's a `Error` or not.
 
-Action.prototype._next(cb)
---------------------------
-Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action`, no matter it's an `Error` or not, the return value of `cb` will be pass to downstream, you can also return an `Action` inside `cb` to insert a new async action into the chain.
+If the action function have return value, it will be returned immediately, check `ajax` below that we return the `xhr` object in this way.
+
+```js
+readFileAction._go(function(data){
+    if (data instanceof Error){
+        console.log('Oh, no...')
+    }else{
+        console.log(data);
+    }
+})
+```
 
 Action.prototype.go(cb :: a -> b)
 ---------------------------------
 Fire an `Action` with given `cb`, `cb` will receive the value produced by `Action` only if it's not an `Error`, otherwise the `Error` will be thrown, leave `cb` empty to ignore the value(`Error` still will be throw), the `Error` is thrown asynchronously, so you can't use normal `catch` to catch it, put a `guard` before `go` instead.
 
+If the action function have return value, it will be returned immediately, check `ajax` below that we return the `xhr` object in this way.
+
+Action.prototype._next(cb)
+--------------------------
+Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action`, no matter it's an `Error` or not, the return value of `cb` will be pass to downstream, you can return an `Action` inside `cb` to insert a new async action into the chain.
+
+```js
+var processAction = readFileAction
+._next(function(data){
+    if (data instanceof Error){
+        return 'error handled';
+    }else{
+        return processA(data);
+    }
+})
+._next(function(data){
+    return new Action(function(cb){
+        asyncProcessB(data, cb)  
+    })
+})
+
+processAction.go(function(data){
+    console.log(data);    
+})
+```
+
 Action.prototype.next(cb :: a -> b)
 -------------------------
-Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action` only if it's not an `Error`, the return value of `cb` will be pass to downstream, or return an `Action` to insert a new async action.
+Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action` **only if it's not an `Error`**, the return value of `cb` will be pass to downstream, you can return an `Action` inside the `cb` to insert a new async action.
 
 Action.prototype.guard(cb :: Error -> b)
 --------------------------
-Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action` only if it's an `Error`,  and the return value of `cb` will be pass to downstream, or return an `Action` to insert a new async action.
+Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action` **only if it's an `Error`**,  and the return value of `cb` will be pass to downstream, you can return an `Action` inside the `cb` to insert a new async action.
 
 Safey
 =====
@@ -53,20 +88,47 @@ Action.safeRaw(fn :: a -> b)
 ---------------------------------------
 Run fn and return its result if no `Error` occured, otherwise return the error.
 
-Helpers to compose `Action` s and return `Action`
-================================================
+Helpers to compose `Action`
+===========================
 
 Action.wrap(data :: a)
------------------
+----------------------
 Wrap a value in an `Action`.
 
 Action.freeze(action :: Action)
 ---------------------
 Fire `action` immediately(not next tick), memorize the resolved value, and return a new Action that will always give the same value without run the `action` again. 
 
+```js
+// The file will be read now, and saved in dataFrozen
+var dataFrozen = Action.freeze(readFileAction.next(process))
+
+dataFrozen.go(function(data){
+    console.log(data);
+})
+
+dataFrozen.go(function(data){
+    console.log(data);
+})
+// two console.log should always be the same
+```
+
 Action.chain(monadicActions :: [a -> Action])
 ---------------------------------------------
 Given an array of functions which will product `Action`, run them in order, use the result of former `Action` to produce later `Action`, pass the value of the last `Action` to downstream, or pass `Error` if occured. 
+
+```js
+var accAction = function(x){
+    return new Action(function(cb){
+        cb(x+1);
+    });
+}
+Action.chain([accAction, accAction, accAction])(0)
+.go(function(x){
+    console.log(x);
+    // should be 3
+})
+```
 
 Action.repeat(n :: Int, action :: Action, stopAtError = false :: Boolean)
 -----------------------------------------------------------------------------
@@ -84,7 +146,6 @@ Action.gapRetry(n :: Int, delay :: Int, action :: Action)
 ---------------------------------------------------------
 Try run `action`, if failed, retry `action` `n` times at most with `delay` milliseconds as interval, the action will be fired `n + 1` times at most, if all failed, an `Error` `'RETRY_ERROR: Retry limit reached'` will be thrown.
 
-
 Action.parallel(actions :: [Action], stopAtError = false :: Boolean)
 --------------------------------------------------------------------
 Run action in `actions` array in parallel and collect results in an `Array`, if `stopAtError` is true, stop at `Error` and pass the error, otherwise save the error in the result array.
@@ -97,8 +158,8 @@ Action.sequence(actions :: [Action], stopAtError = false :: Boolean)
 --------------------------------------------------------------------
 Run action in `actions` array in sequence and collect results in an `Array`, if `stopAtError` is true, stop at `Error` and pass the error, otherwise save the error in the result array.
 
-Extra
-=====
+Extras
+======
 
 Action.makeNodeAction(nodeAPI :: NodeStyleFn)
 ---------------------------------------------
@@ -147,7 +208,7 @@ Make a JSON with Padding request, if failed, error 'REQUEST_ERROR: error when ma
 }
 ```
 
-When jsonp Action fired with go, the script tag are returned(will be removed from DOM after request finish).
+When `jsonp` `Action` fired with `go`, the script tag are returned(will be removed from DOM after request finish).
 
 ```js
 var script = Action.jsonp({
