@@ -128,7 +128,7 @@ Action.retry(3, new Action(function(cb){
 }))
 .next(processA)
 .guard(function(e){
-    if (e.message.indexOf('RETRY_ERROR'))
+    if (e.message.indexOf('RETRY_ERROR') === 0)
         console.log('Retry read fileA failed after 3 times');
 })
 .go()
