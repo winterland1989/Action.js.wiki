@@ -11,83 +11,38 @@ CPU  Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz
 Sequence run sync operation 100000 times:
 
 Native
-init time:  351ms
-total time: 482ms
-memory:     rss - 132mb | heapTotal - 114mb | heapUsed - 86mb
+init time:  324ms
+total time: 458ms
+memory:     rss - 133mb | heapTotal - 114mb | heapUsed - 92mb
 
 
 Bluebird v2.9.34
-init time:  11ms
-total time: 48ms
-memory:     rss - 136mb | heapTotal - 116mb | heapUsed - 93mb
+init time:  9ms
+total time: 45ms
+memory:     rss - 133mb | heapTotal - 114mb | heapUsed - 93mb
 
 
 Action.js v1.0.0
-init time:  18ms
-total time: 18ms
-memory:     rss - 137mb | heapTotal - 117mb | heapUsed - 82mb
+init time:  15ms
+total time: 15ms
+memory:     rss - 134mb | heapTotal - 114mb | heapUsed - 82mb
 
 Sequence run async operation 1000 times:
 
 Native v2.9.34
-init time:  2ms
-total time: 1437ms
-memory:     rss - 137mb | heapTotal - 117mb | heapUsed - 87mb
+init time:  1ms
+total time: 1300ms
+memory:     rss - 134mb | heapTotal - 115mb | heapUsed - 86mb
 
-Bluebird v2.9.34
-init time:  0ms
-total time: 1456ms
-memory:     rss - 137mb | heapTotal - 117mb | heapUsed - 91mb
-
-
-Action.js v1.0.0
-init time:  0ms
-total time: 1407ms
-memory:     rss - 137mb | heapTotal - 117mb | heapUsed - 92mb
-```
-
-```shell
-$ coffee test/bench.coffee
-
-Node v4.1.1
-OS   darwin
-Arch x64
-CPU  Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz
-
-Sequence run sync operation 100000 times:
-
-Native
-init time:  212ms
-total time: 304ms
-memory:     rss - 107mb | heapTotal - 81mb | heapUsed - 76mb
-
-
-Bluebird v2.9.34
-init time:  26ms
-total time: 73ms
-memory:     rss - 134mb | heapTotal - 122mb | heapUsed - 95mb
-
-
-Action.js v1.0.0
-init time:  21ms
-total time: 21ms
-memory:     rss - 150mb | heapTotal - 123mb | heapUsed - 101mb
-
-Sequence run async operation 1000 times:
-
-Native v2.9.34
-init time:  0ms
-total time: 1436ms
-memory:     rss - 150mb | heapTotal - 123mb | heapUsed - 104mb
 
 Bluebird v2.9.34
 init time:  1ms
-total time: 1445ms
-memory:     rss - 151mb | heapTotal - 124mb | heapUsed - 92mb
+total time: 1318ms
+memory:     rss - 134mb | heapTotal - 115mb | heapUsed - 91mb
 
 
 Action.js v1.0.0
 init time:  0ms
-total time: 1428ms
-memory:     rss - 151mb | heapTotal - 124mb | heapUsed - 93mb
+total time: 1281ms
+memory:     rss - 134mb | heapTotal - 115mb | heapUsed - 92mb
 ```
