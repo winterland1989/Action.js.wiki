@@ -196,7 +196,7 @@ Action.parallel([ActionA, ActionB], true)
 Action.join(action1 :: Action, action2 :: Action, cb :: (a, b) -> c)
 --------------------------------------------------------------------
 
-This is a lightweight version of parallel for running two `Action`s together, the `cb` will receive two results from `action1` and `action2`, it worth note that the results may be `Error`s, so guard them if you must.
+This is a lightweight version of `parallel` for running two `Action`s together, the `cb` will receive two results from `action1` and `action2`, the results may be `Error`s, so guard them if you must.
 
 ```js
 Action.parallel(ActionA, ActionB, function(data0, data1){
