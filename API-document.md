@@ -193,6 +193,19 @@ Action.parallel([ActionA, ActionB], true)
 .go()
 ```
 
+Action.join(action1 :: Action, action2 :: Action, cb :: (a, b) -> c)
+--------------------------------------------------------------------
+
+This is a lightweight version of parallel for running two `Action`s together, the `cb` will receive two results from `action1` and `action2`, it worth note that the results may be `Error`s, so guard them if you must.
+
+```js
+Action.parallel(ActionA, ActionB, function(data0, data1){
+    console.log(datas0); // will be an Error if ActionA return an Error
+    console.log(datas1); // will be an Error if ActionB return an Error
+})
+.go()
+```
+
 Action.race(actions :: [Action], stopAtError = false :: Boolean)
 ----------------------------------------------------------------
 Run action in `actions` array in parallel and find the first result, if `stopAtError` is true, stop at `Error` and pass the error, otherwise continue to look for the first none `Error` value.
