@@ -105,8 +105,9 @@ Action.delay // return the timer id
 Action.ajax // return the xhr object
 
 Action.jsonp
-// return the script object, which have a property 'callbackName' which is the padding's callback name
-// cancel jsonp request like this:
+// return the script object
+// script have a property 'callbackName' which is the padding's callback name
+// cancel a jsonp request like this:
 
 var script = Action.jsonp({
   url: 'http://jsonplaceholder.typicode.com/posts?' + Action.param({
@@ -118,7 +119,7 @@ var script = Action.jsonp({
 });
 
 // clean jsonp's padding function
-window[script. callbackName] = undefined;
+window[script.callbackName] = undefined;
 // remove script element to cancel the jsonp request
 document.head.removeChild(script);
 
