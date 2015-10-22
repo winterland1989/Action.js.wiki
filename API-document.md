@@ -167,10 +167,6 @@ Action.retry(n :: Int, action :: Action)
 ----------------------------------------
 Try run `action`, if failed, retry `action` `n` times at most, the action will be fired `n + 1` times at most, if all failed, an `Error` `'RETRY_ERROR: Retry limit reached'` will be thrown, retry forever if n == -1.
 
-Action.gapRetry(n :: Int, delay :: Int, action :: Action)
----------------------------------------------------------
-Try run `action`, if failed, retry `action` `n` times at most with `delay` milliseconds as interval, the action will be fired `n + 1` times at most, if all failed, an `Error` `'RETRY_ERROR: Retry limit reached'` will be thrown, retry forever if n == -1.
-
 Action.parallel(actions :: [Action], stopAtError = false :: Boolean)
 --------------------------------------------------------------------
 Run action in `actions` array in parallel and collect results in an `Array`, if `stopAtError` is true, stop at `Error` and pass the error, otherwise save the error in the result array.
@@ -213,6 +209,55 @@ Run action in `actions` array in parallel and find the first result, if `stopAtE
 Action.sequence(actions :: [Action], stopAtError = false :: Boolean)
 --------------------------------------------------------------------
 Run action in `actions` array in sequence and collect results in an `Array`, if `stopAtError` is true, stop at `Error` and pass the error, otherwise save the error in the result array.
+
+Action.co(genFn :: GeneratorFunction)
+--------------------------------------------------------------------
+Use generator function to chain action in a more imperative way, inside the generator function, you can wait an `Action`'s value using `yield`:
+
+```js
+var readFileAction = makeNodeAction(fs.readFile)
+
+var actionFoo = Action.co(function*(paths){
+    var content = '';
+    var i = 0;
+    while(content.length < 1000)
+        content = yield readFileAction(paths[i++], {encoding: 'utf8'});
+
+    if (content !== ''){
+        console.log(content);
+    }
+});
+
+actionFoo(['./foo.txt', './bar.txt' ... ]).go();
+// print the first file content >= 1000
+```
+
+Since `Action`'s semantic match perfectly with await, the underline implementation is much shorter:
+
+```js
+  spawn = function(gen, action) {
+    return action.next(function(v) {
+      var done, nextAction, ref;
+      ref = gen.next(v), nextAction = ref.value, done = ref.done;
+      if (done) {
+        return action;
+      } else {
+        return spawn(gen, nextAction);
+      }
+    });
+  };
+
+  Action.co = function(genFn) {
+    return function() {
+      var gen;
+      gen = genFn.apply(this, arguments);
+      return spawn(gen, gen.next().value);
+    };
+  };
+
+```
+
+`Action.co` is just a fancy way to compose `Action`s using `next`, so `Error` handling will be the same as any other `Action`, just attach a `guard` after it.
 
 Extras
 ======
