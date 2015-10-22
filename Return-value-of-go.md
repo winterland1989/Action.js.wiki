@@ -78,7 +78,7 @@ xhr.abort()
 
 When `Action` produced by `ajax` are fired by `go`, the return `xhr` object are return in sync manner, and we can use `xhr.abort()` to cancel the request because the underline action provide this capability, however if we make a file reading action:
 
-```
+```js
 var readFileAction = new Action(
     function(cb){
         return fs.readFile("data.txt", function(err, data){
@@ -97,9 +97,9 @@ var handler = readFileAction.go()
 
 It's not possible for us to cancel it from javascript level, because the underline action(`fs.readFile`) doesn't have this capability. if we want to add this capability somehow, we must make `fs.readFile` return a handler which have a method like `abort`.
 
-Here'r list of some built-in combinators which return cancellable handlers:
+Here's a list of some built-in combinators which return cancellable handlers:
 
-```
+```js
 Action.delay // return the timer id
 
 Action.ajax // return the xhr object
