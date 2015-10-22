@@ -10,25 +10,27 @@ $ ./bench doxbee
 results for 10000 parallel executions, 1 ms per I/O op
 
 file                                     time(ms)  memory(MB)
-callbacks-baseline.js                         158       32.52
-promises-bluebird-generator.js                206       34.69
-action-generator.js                           241       48.58
-action.js                                     261       62.16
-promises-bluebird.js                          280       45.00
-promises-tildeio-rsvp.js                      336       69.20
-promises-cujojs-when.js                       352       68.14
-callbacks-caolan-async-waterfall.js           483       77.49
-promises-lvivski-davy.js                      539      110.31
-promises-calvinmetcalf-lie.js                 656      150.61
-promises-dfilatov-vow.js                      706      142.41
-generators-tj-co.js                           846      142.95
-promises-ecmascript6-native.js                910      190.35
-promises-obvious-kew.js                      1373      265.42
-promises-then-promise.js                     1480      212.74
-promises-medikoo-deferred.js                 2266      192.01
-observables-pozadi-kefir.js                  2677      163.92
-observables-Reactive-Extensions-RxJS.js      2892      283.28
-promises-kriskowal-q.js                     11610      823.06
+callbacks-baseline.js                         164       32.56
+action-generator.js                           191       33.17
+promises-bluebird-generator.js                211       34.88
+action.js                                     272       62.25
+promises-bluebird.js                          287       45.13
+promises-cujojs-when.js                       347       68.20
+promises-tildeio-rsvp.js                      389       70.67
+callbacks-caolan-async-waterfall.js           457       77.45
+promises-lvivski-davy.js                      590      125.20
+promises-dfilatov-vow.js                      644      142.25
+promises-calvinmetcalf-lie.js                 664      150.31
+promises-ecmascript6-native.js                829      187.14
+generators-tj-co.js                           911      142.82
+promises-obvious-kew.js                      1450      266.47
+promises-then-promise.js                     1503      209.71
+promises-medikoo-deferred.js                 2177      191.76
+observables-pozadi-kefir.js                  2739      164.27
+observables-Reactive-Extensions-RxJS.js      3078      283.14
+observables-baconjs-bacon.js.js             19276      855.48
+promises-kriskowal-q.js                     23863      886.04
+observables-caolan-highland.js              26877      528.03
 
 Platform info:
 Darwin 14.5.0 x64
@@ -42,18 +44,20 @@ results for 10000 parallel executions, 1 ms per I/O op
 Likelihood of rejection: 0.1
 
 file                                 time(ms)  memory(MB)
-callbacks-baseline.js                     189       32.75
-action-generator.js                       219       48.70
-promises-bluebird-generator.js            243       32.43
-action.js                                 258       61.57
-promises-bluebird.js                      350       54.14
-promises-cujojs-when.js                   390       71.05
-promises-tildeio-rsvp.js                  402       76.92
-callbacks-caolan-async-waterfall.js       475       77.56
-promises-dfilatov-vow.js                  640      148.54
-promises-obvious-kew.js                  1267      264.66
-promises-then-promise.js                 1382      216.29
-promises-kriskowal-q.js                 23461      895.44
+callbacks-baseline.js                     191       32.28
+action-generator.js                       195       33.20
+promises-bluebird-generator.js            238       33.45
+action.js                                 282       62.11
+promises-bluebird.js                      371       54.04
+promises-cujojs-when.js                   397       76.52
+promises-tildeio-rsvp.js                  418       70.13
+callbacks-caolan-async-waterfall.js       444       77.61
+promises-lvivski-davy.js                  448       83.30
+promises-dfilatov-vow.js                  683      147.38
+promises-obvious-kew.js                  1349      265.62
+promises-then-promise.js                 1535      214.95
+promises-kriskowal-q.js                 22411      871.87
+promises-calvinmetcalf-liar.js            OOM         OOM
 promises-medikoo-deferred.js              OOM         OOM
 
 Platform info:
