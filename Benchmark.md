@@ -1,52 +1,3 @@
-Check [bench](https://github.com/winterland1989/Action.js/blob/master/test/bench.coffee) to see what this benchmark does.
-
-```shell
-$ coffee test/bench.coffee
-
-Node v4.2.1
-OS   darwin
-Arch x64
-CPU  Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz
-
-Sequence run sync operation 100000 times:
-
-Native
-init time:  212ms
-total time: 318ms
-memory:     rss - 107mb | heapTotal - 81mb | heapUsed - 76mb
-
-
-Bluebird v2.9.34
-init time:  27ms
-total time: 75ms
-memory:     rss - 135mb | heapTotal - 122mb | heapUsed - 95mb
-
-
-Action.js v1.0.0
-init time:  24ms
-total time: 24ms
-memory:     rss - 150mb | heapTotal - 123mb | heapUsed - 100mb
-
-Sequence run async operation 1000 times:
-
-Native v2.9.34
-init time:  1ms
-total time: 1437ms
-memory:     rss - 150mb | heapTotal - 123mb | heapUsed - 103mb
-
-
-Bluebird v2.9.34
-init time:  1ms
-total time: 1450ms
-memory:     rss - 151mb | heapTotal - 124mb | heapUsed - 106mb
-
-
-Action.js v1.0.0
-init time:  0ms
-total time: 1410ms
-memory:     rss - 151mb | heapTotal - 124mb | heapUsed - 92mb
-```
-
 Use `Action.js` to run [bluebird's benchmark](https://github.com/winterland1989/bluebird), you can clone it, see what it does and run, note that:
 
 + bluebird use lots of v8-specific optimizations, take a look at its [promisify](https://github.com/petkaantonov/bluebird/blob/master/src/promisify.js#L124), it's hilarious and open my eye.
@@ -110,4 +61,53 @@ Darwin 14.5.0 x64
 Node.JS 4.2.1
 V8 4.5.103.35
 Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz × 8
+```
+
+I also wrote a small [bench](https://github.com/winterland1989/Action.js/blob/master/test/bench.coffee), check it yourself to see what it does.
+
+```shell
+$ coffee test/bench.coffee
+
+Node v4.2.1
+OS   darwin
+Arch x64
+CPU  Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz
+
+Sequence run sync operation 100000 times:
+
+Native
+init time:  212ms
+total time: 318ms
+memory:     rss - 107mb | heapTotal - 81mb | heapUsed - 76mb
+
+
+Bluebird v2.9.34
+init time:  27ms
+total time: 75ms
+memory:     rss - 135mb | heapTotal - 122mb | heapUsed - 95mb
+
+
+Action.js v1.0.0
+init time:  24ms
+total time: 24ms
+memory:     rss - 150mb | heapTotal - 123mb | heapUsed - 100mb
+
+Sequence run async operation 1000 times:
+
+Native v2.9.34
+init time:  1ms
+total time: 1437ms
+memory:     rss - 150mb | heapTotal - 123mb | heapUsed - 103mb
+
+
+Bluebird v2.9.34
+init time:  1ms
+total time: 1450ms
+memory:     rss - 151mb | heapTotal - 124mb | heapUsed - 106mb
+
+
+Action.js v1.0.0
+init time:  0ms
+total time: 1410ms
+memory:     rss - 151mb | heapTotal - 124mb | heapUsed - 92mb
 ```
