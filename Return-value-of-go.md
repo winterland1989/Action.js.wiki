@@ -1,5 +1,5 @@
-Cancell an Action
------------------
+Cancel an Action
+----------------
 
 From the [Difference from Promise](https://github.com/winterland1989/Action.js/wiki/Difference-from-Promise), we know that when you fire an `Action` with `go` or `_go`, you won't get a new `Action`, but it  does return something, and it turned out the return value of `go` is a very elegant way to deal with cancellable actions. let check the definition of our simple `Action`:
 
