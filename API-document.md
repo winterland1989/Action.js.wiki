@@ -12,7 +12,7 @@ var fs = require('fs');
 
 var readFileAction = new Action(
     function(cb){
-        fs.readFile("data.txt", function(err, data){
+        return fs.readFile("data.txt", function(err, data){
             if (err) {
                 cb(err);
             }else{
@@ -105,7 +105,7 @@ Wrap a value in an `Action`.
 Action.wrap('OK');
 // it's equivalent to
 new Action(function(cb){
-    cb('OK');
+    return cb('OK');
 });
 ```
 
