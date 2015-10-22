@@ -55,7 +55,7 @@ clearTimeout(t1);
 clearTimeout(t2);
 ```
 
-This is another huge difference with `Promise`, **cancellation is not a property of an `Action` instance, it's a property of underlining *action* you wrap**. Some action can be canceled, while some can't. let's take `Action.ajax` as an example:
+This is another huge difference with `Promise`, **cancellation is not a property of an `Action` instance, it's a property of underlining *action* you wrap**. Some action can be cancelled, while some can't. let's take `Action.ajax` as an example:
 
 ```js
 var xhr = Action.ajax({
