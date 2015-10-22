@@ -3,7 +3,7 @@ Check [bench](https://github.com/winterland1989/Action.js/blob/master/test/bench
 ```shell
 $ coffee test/bench.coffee
 
-Node v0.12.5
+Node v4.2.1
 OS   darwin
 Arch x64
 CPU  Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz
@@ -11,40 +11,40 @@ CPU  Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz
 Sequence run sync operation 100000 times:
 
 Native
-init time:  324ms
-total time: 458ms
-memory:     rss - 133mb | heapTotal - 114mb | heapUsed - 92mb
+init time:  212ms
+total time: 318ms
+memory:     rss - 107mb | heapTotal - 81mb | heapUsed - 76mb
 
 
 Bluebird v2.9.34
-init time:  9ms
-total time: 45ms
-memory:     rss - 133mb | heapTotal - 114mb | heapUsed - 93mb
+init time:  27ms
+total time: 75ms
+memory:     rss - 135mb | heapTotal - 122mb | heapUsed - 95mb
 
 
 Action.js v1.0.0
-init time:  15ms
-total time: 15ms
-memory:     rss - 134mb | heapTotal - 114mb | heapUsed - 82mb
+init time:  24ms
+total time: 24ms
+memory:     rss - 150mb | heapTotal - 123mb | heapUsed - 100mb
 
 Sequence run async operation 1000 times:
 
 Native v2.9.34
 init time:  1ms
-total time: 1300ms
-memory:     rss - 134mb | heapTotal - 115mb | heapUsed - 86mb
+total time: 1437ms
+memory:     rss - 150mb | heapTotal - 123mb | heapUsed - 103mb
 
 
 Bluebird v2.9.34
 init time:  1ms
-total time: 1318ms
-memory:     rss - 134mb | heapTotal - 115mb | heapUsed - 91mb
+total time: 1450ms
+memory:     rss - 151mb | heapTotal - 124mb | heapUsed - 106mb
 
 
 Action.js v1.0.0
 init time:  0ms
-total time: 1281ms
-memory:     rss - 134mb | heapTotal - 115mb | heapUsed - 92mb
+total time: 1410ms
+memory:     rss - 151mb | heapTotal - 124mb | heapUsed - 92mb
 ```
 
 Use `Action.js` to run [bluebird's benchmark](https://github.com/winterland1989/bluebird), you can clone it, see what it does and run, note that:
