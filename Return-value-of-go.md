@@ -27,7 +27,7 @@ var t = actionFoo._go(function(data){ console.log(data); });
 clearTimeout(t);
 ```
 
-Nice, actually `go` will return the same thing `_go` return too, you can check out will `go`'s definition:
+Nice, actually `go` will return the same thing `_go` return too, you can see it from `go`'s definition:
 
 ```js
 Action.prototype.go = function(cb) {
