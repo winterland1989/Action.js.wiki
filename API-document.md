@@ -235,25 +235,25 @@ actionFoo(['./foo.txt', './bar.txt' ... ]).go();
 Since `Action`'s semantic match perfectly with await, the underline implementation is much shorter:
 
 ```js
-  spawn = function(gen, action) {
+var spawn = function(gen, action) {
     return action.next(function(v) {
-      var done, nextAction, ref;
-      ref = gen.next(v), nextAction = ref.value, done = ref.done;
-      if (done) {
-        return action;
-      } else {
-        return spawn(gen, nextAction);
-      }
+        var done, nextAction, ref;
+        ref = gen.next(v), nextAction = ref.value, done = ref.done;
+        if (done) {
+            return action;
+        } else {
+            return spawn(gen, nextAction);
+        }
     });
-  };
+};
 
-  Action.co = function(genFn) {
+Action.co = function(genFn) {
     return function() {
-      var gen;
-      gen = genFn.apply(this, arguments);
-      return spawn(gen, gen.next().value);
+        var gen;
+        gen = genFn.apply(this, arguments);
+        return spawn(gen, gen.next().value);
     };
-  };
+};
 
 ```
 
