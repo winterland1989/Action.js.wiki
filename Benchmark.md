@@ -53,6 +53,11 @@ Use `Action.js` to run [bluebird's benchmark](https://github.com/winterland1989/
 
 + [Q](https://github.com/kriskowal/q) have some problems with node v4.x, it will run much faster under node v0.12.
 
+```shell
+$ ./bench doxbee 
+...
+results for 10000 parallel executions, 1 ms per I/O op
+
 file                                     time(ms)  memory(MB)
 callbacks-baseline.js                         158       32.52
 promises-bluebird-generator.js                206       34.69
@@ -80,6 +85,11 @@ Node.JS 4.2.1
 V8 4.5.103.35
 Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz × 8
 
+$ ./bench doxbee-errors
+...
+results for 10000 parallel executions, 1 ms per I/O op
+Likelihood of rejection: 0.1
+
 file                                 time(ms)  memory(MB)
 callbacks-baseline.js                     189       32.75
 action-generator.js                       219       48.70
@@ -100,3 +110,4 @@ Darwin 14.5.0 x64
 Node.JS 4.2.1
 V8 4.5.103.35
 Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz × 8
+```
