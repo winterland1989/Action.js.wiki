@@ -18,7 +18,7 @@ var t = actionFoo._go(function(data){ console.log(data); });
 
 What's `t` here? It's the timer id we returned inside the continuation when we construct `actionFoo`! Now we have 1s to consider if we want to cancel it, because after we give `_go` a callback, it's start ticking:
 
-```
+```js
 var t = actionFoo._go(function(data){ console.log(data); });
 // now if you decide to cancel actionFoo, be quick!
 // because after 1s, the setTimeout will fire our callback.
