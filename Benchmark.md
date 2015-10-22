@@ -63,7 +63,7 @@ V8 4.5.103.35
 Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz × 8
 ```
 
-I also wrote a small [bench](https://github.com/winterland1989/Action.js/blob/master/test/bench.coffee), check it yourself to see what it does.
+I also wrote a small [bench](https://github.com/winterland1989/Action.js/blob/master/bench/bench.coffee), check it yourself to see what it does.
 
 ```shell
 $ coffee test/bench.coffee
