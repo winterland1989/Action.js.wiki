@@ -95,7 +95,7 @@ var handler = readFileAction.go()
 // sadly, fs.readFile doesn't return anything, handler == undefined
 ```
 
-It's not possible for us to cancel it from javascript level, because the underline action(fs.readFile) doesn't have this capability. if we want to add this capability somehow, we may want fs.readFile return a handler which have something like `abort`.
+It's not possible for us to cancel it from javascript level, because the underline action(`fs.readFile`) doesn't have this capability. if we want to add this capability somehow, we must make `fs.readFile` return a handler which have a method like `abort`.
 
 Here'r list of some built-in combinators which return cancellable handlers:
 
