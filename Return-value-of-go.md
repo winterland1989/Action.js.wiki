@@ -76,7 +76,7 @@ var xhr = Action.ajax({
 xhr.abort()
 ```
 
-When `Action` produced by `ajax` are fired by `go`, the return `xhr` Object are return in sync manner, and we can use `xhr.abort()` to cancel the request because the underline action provide this capability, however if we make a file reading action:
+When `Action` produced by `ajax` are fired by `go`, the return `xhr` object are return in sync manner, and we can use `xhr.abort()` to cancel the request because the underline action provide this capability, however if we make a file reading action:
 
 ```
 var readFileAction = new Action(
