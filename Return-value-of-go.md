@@ -43,7 +43,7 @@ Action.prototype.go = function(cb) {
 
 `go` just want to make sure the `Error` will not be swallowed, and you can skip `cb` if you don't want.
 
-Since every time you call `go` or `_go`, you get the time id, so you can control multiply fired action with ease:
+Since every time you call `go` or `_go`, you get the timer id, so you can control multiply fired action with ease:
 
 ```js
 var t0 = actionFoo.go(function(data){ console.log(data + '0'); });
