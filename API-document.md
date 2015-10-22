@@ -235,29 +235,54 @@ actionFoo(['./foo.txt', './bar.txt' ... ]).go();
 Since `Action`'s semantic match perfectly with await, the underline implementation is much shorter:
 
 ```js
-var spawn = function(gen, action) {
-    return action.next(function(v) {
-        var done, nextAction, ref;
-        ref = gen.next(v), nextAction = ref.value, done = ref.done;
-        if (done) {
-            return action;
-        } else {
-            return spawn(gen, nextAction);
-        }
+  spawn = function(gen, action, cb) {
+    return action._go(function(v) {
+      var done, nextAction, ref;
+      if (v instanceof Error) {
+        gen["throw"](v);
+      }
+      ref = gen.next(v), nextAction = ref.value, done = ref.done;
+      if (done) {
+        return cb(v);
+      } else {
+        return spawn(gen, nextAction, cb);
+      }
     });
-};
+  };
 
-Action.co = function(genFn) {
+  Action.co = function(genFn) {
     return function() {
-        var gen;
-        gen = genFn.apply(this, arguments);
-        return spawn(gen, gen.next().value);
+      var gen = genFn.apply(this, arguments);
+      return new Action(function(cb) {
+        return spawn(gen, gen.next().value, cb);
+      });
     };
-};
-
+  };
 ```
 
-`Action.co` is just a fancy way to compose `Action`s using `next`, so `Error` handling will be the same as any other `Action`, just attach a `guard` after it.
+`Action.co` is just a fancy way to compose `Action`s, but `Error` handling will be somehow different, you must use try-catch to wrap everything inside generator function, if you want to send value to downstream, wrap it using `Action.wrap` and `yield` the action, so if you want to use `guard` like any other `Action`, do it like this:
+
+```js
+var actionFoo = Action.co(function*(){
+    try{
+        ...
+        // something may throw Error
+        // or some Action may pass Error
+    } catch (err) {
+        // you can deal with the error here
+        // and return something useful using yield
+        // or just wrap the Error and pass to downstream
+        yield Action.wrap(err); 
+    }
+});
+
+actionFoo()
+.guard(function(err){
+    // handle err here
+})
+.next(...)
+.go()
+```
 
 Extras
 ======
