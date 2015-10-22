@@ -1,7 +1,7 @@
 Cancell an Action
 -----------------
 
-From the [Difference from Promise](https://github.com/winterland1989/Action.js/wiki/Difference-from-Promise), we know that when you fire an `Action` with `go` or `_go`, you won't get a new `Action`, but what is it? It turned out the return of `go` is a very elegant way to deal with cancellable actions. let check the definition of our simple `Action`:
+From the [Difference from Promise](https://github.com/winterland1989/Action.js/wiki/Difference-from-Promise), we know that when you fire an `Action` with `go` or `_go`, you won't get a new `Action`, but it  does return something, and it turned out the return value of `go` is a very elegant way to deal with cancellable actions. let check the definition of our simple `Action`:
 
 ```js
 var Action = function(go) {
@@ -147,5 +147,17 @@ Action.parallel([ActionWrapper1, ActionWrapper2])
 .go(...)
 ```
 
-Sync return
------------
+Use `Action` as a composition tool
+----------------------------------
+
+Since the `go` return what the underline action return, we can use `Action` to compose series of sync functions, let's try it out:
+
+```js
+Action.wrap(3)
+.next(function(x){return x+1;})
+.next(function(x){return x*x;})
+.go(function(x){return x;})
+// 16
+```
+
+If you familiar with haskell, you know the trick to extra value from `Cont` monad using `id` function, here we do the same thing, `function(x){return x;}` is the id function in javacript, we use it to extract final value of the whole function chain.
