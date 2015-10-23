@@ -260,7 +260,7 @@ Since `Action`'s semantic match perfectly with await, the underline implementati
   };
 ```
 
-`Action.co` is just a fancy way to compose `Action`s, but `Error` handling will be somehow different, you must use try-catch to wrap everything inside generator function, if you want to send value to downstream, wrap it using `Action.wrap` and `yield` the action, so if you want to use `guard` like any other `Action`, do it like this:
+`Action.co` is just a fancy way to compose `Action`s, but `Error` handling will be somehow different, you must use try-catch to wrap everything throw/yield `Error` inside generator function, if you want to send value to downstream, wrap it using `Action.wrap` and `yield` the action, so if you want to use `guard` like any other `Action`, do it like this:
 
 ```js
 var actionFoo = Action.co(function*(){
@@ -289,7 +289,7 @@ Extras
 
 Action.makeNodeAction(nodeAPI :: NodeStyleFn)
 ---------------------------------------------
-Convert a node style(second argument is a callback with type like (err, data) -> undefined) into a function return `Action`.
+Convert a node style(last argument is a callback with type like (err, data) -> undefined) into a function return `Action`.
 
 ```js
 var readFileAction = Action.makeNodeAction(fs.readFile)
