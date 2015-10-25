@@ -65,6 +65,33 @@ Darwin 14.5.0 x64
 Node.JS 4.2.1
 V8 4.5.103.35
 Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz × 8
+
+$ ./bench parallel
+...
+results for 10000 parallel executions, 1 ms per I/O op
+
+file                                time(ms)  memory(MB)
+action-callback.js                       253       74.64
+promises-bluebird.js                     370       85.83
+promises-bluebird-generator.js           419       90.03
+callbacks-baseline.js                    516       38.11
+action.js                                520      150.52
+promises-tildeio-rsvp.js                 578      190.33
+promises-cujojs-when.js                  698      135.22
+callbacks-caolan-async-parallel.js      1019      190.96
+promises-lvivski-davy.js                1238      248.95
+promises-calvinmetcalf-lie.js           1338      353.20
+promises-ecmascript6-native.js          1853      504.09
+promises-dfilatov-vow.js                1894      500.30
+promises-then-promise.js                2130      660.55
+promises-medikoo-deferred.js            4747      535.64
+promises-obvious-kew.js                 6127     1099.04
+
+Platform info:
+Darwin 14.5.0 x64
+Node.JS 4.2.1
+V8 4.5.103.35
+Intel(R) Core(TM) i7-4770HQ CPU @ 2.20GHz × 8
 ```
 
 I also wrote a small [bench](https://github.com/winterland1989/Action.js/blob/master/bench/bench.coffee), check it yourself to see what it does.
