@@ -4,7 +4,13 @@ Core functions
 function Action(go :: cb -> a)
 ------------------------------
 
-This is the constructor of `Action` which wrap an sync or async action inside, the `go` should be a function that wait for a `cb`, and give `cb` a value or an `Error` sync or async, to be passed to downstream when `Action` are fired.
+```js
+function Action(go){
+    this._go = go;
+}
+```
+
+This is the constructor of `Action` which wrap an sync or async action inside, the `go` should be a function that wait for a `cb`, aka. a continuation, inside this continuation you should call `cb` with a value or an `Error` sync or async, single or multiply times, these values will be passed to downstream when `Action` are fired, sync or async, single or multiply times.
 
 ```js
 var Action = require('action-js');
@@ -24,10 +30,10 @@ var readFileAction = new Action(
 ```
 
 Action._go(cb :: a -> b)
-----------------------------------
-`_go` is the async action wrapped inside the Action, fire an `Action` immediately by passing a `cb` to it, it will not delayed to next tick, `cb` will receive the value produced by `Action`, no matter it's a `Error` or not.
+------------------------
+`_go` is the async action wrapped inside the Action, fire an `Action` immediately by passing a `cb` to it, it will not delayed to next tick, `cb` will receive the value produced by `Action`, sync or async, single or multiple times, no matter it's a `Error` or not.
 
-If the action function have return value, it will be returned immediately, check `ajax` below that we return the `xhr` object in this way.
+If the continuation has a return value, it will be returned immediately, please check [Return value of `go`](https://github.com/winterland1989/Action.js/wiki/Return-value-of-go).
 
 ```js
 readFileAction._go(function(data){
@@ -41,9 +47,9 @@ readFileAction._go(function(data){
 
 Action.prototype.go(cb :: a -> b)
 ---------------------------------
-Fire an `Action` with given `cb`, `cb` will receive the value produced by `Action` only if it's not an `Error`, otherwise the `Error` will be thrown, leave `cb` empty to ignore the value(`Error` still will be throw), the `Error` is thrown asynchronously, so you can't use normal `catch` to catch it, put a `guard` before `go` instead, see below.
+Fire an `Action` with given `cb`, `cb` will receive the value produced by `Action` only if it's not an `Error`, otherwise the `Error` will be thrown, leave `cb` empty to ignore the value(but an `Error` will still be throw), the `Error` is thrown asynchronously, so you can't use normal `catch` to catch it, put a `guard` before `go` instead, see below.
 
-If the action function have return value, it will be returned immediately, check `ajax` below that we return the `xhr` object in this way.
+If the continuation has a return value, it will be returned immediately, please check [Return value of `go`](https://github.com/winterland1989/Action.js/wiki/Return-value-of-go).
 
 Action.prototype._next(cb)
 --------------------------
@@ -70,11 +76,11 @@ processAction.go(function(data){
 ```
 
 Action.prototype.next(cb :: a -> b)
--------------------------
+-----------------------------------
 Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action` **only if it's not an `Error`**, the return value of `cb` will be pass to downstream, you can return an `Action` inside the `cb` to insert a new async action.
 
 Action.prototype.guard(cb :: Error -> b)
---------------------------
+----------------------------------------
 Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action` **only if it's an `Error`**,  and the return value of `cb` will be pass to downstream, you can return an `Action` inside the `cb` to insert a new async action.
 
 Safety
@@ -91,7 +97,7 @@ FuncMayReturnErr(params);
 ```
 
 Action.safeRaw(fn :: a -> b)
----------------------------------------
+----------------------------
 Return a function that will run fn and return its result if no `Error` occured, otherwise return error.
 
 Helpers to compose `Action`
@@ -110,7 +116,7 @@ new Action(function(cb){
 ```
 
 Action.freeze(action :: Action)
----------------------
+-------------------------------
 Fire `action` immediately(not next tick), memorize the resolved value, and return a new Action that will always give the same value without run the `action` again. 
 
 ```js
@@ -129,7 +135,9 @@ dataFrozen.go(function(data){
 
 Action.chain(monadicActions :: [a -> Action])
 ---------------------------------------------
-Given an array of functions which will product `Action`, run them in order, use the result of former `Action` to produce later `Action`, pass the value of the last `Action` to downstream, or pass `Error` if occured. 
+Given an array of functions which product `Action`, run them in order, use the result of former `Action` to produce later `Action`, pass the value of the last `Action` to downstream, or pass `Error` if occurred.
+ 
+The return value is not a new `Action`, but a function which product `Action`, pass an argument to it as the init value of the chain.
 
 ```js
 var accAction = function(x){
@@ -145,8 +153,8 @@ Action.chain([accAction, accAction, accAction])(0)
 ```
 
 Action.repeat(n :: Int, action :: Action, stopAtError = false :: Boolean)
------------------------------------------------------------------------------
-Repeat `action` `n` times, pass the last `action`'s value to downstream, if `stopAtError` is true, any `Error` will stop the repeating and error will be passed, repeat forever if n = -1.
+-------------------------------------------------------------------------
+Return an `Action` which will repeat `action` `n` times, pass the last `action`'s value to downstream, if `stopAtError` is true, any `Error` will stop repeating and the error will be passed, repeat forever if n = -1.
 
 Action.delay(n :: Int, action :: Action)
 ----------------------------------------
@@ -165,11 +173,11 @@ Action.repeat(-1,
 
 Action.retry(n :: Int, action :: Action)
 ----------------------------------------
-Try run `action`, if failed, retry `action` `n` times at most, the action will be fired `n + 1` times at most, if all failed, an `Error` `'RETRY_ERROR: Retry limit reached'` will be thrown, retry forever if n == -1.
+Return an `Action` which will run `action`, if failed, retry `action` `n` times at most, the action will be fired `n + 1` times at most, if all failed, an `Error` `'RETRY_ERROR: Retry limit reached'` will be passed on, retry forever if n == -1.
 
 Action.parallel(actions :: [Action], stopAtError = false :: Boolean)
 --------------------------------------------------------------------
-Run action in `actions` array in parallel and collect results in an `Array`, if `stopAtError` is true, stop at `Error` and pass the error, otherwise save the error in the result array.
+Return an `Action` which will run action in `actions` array in parallel and collect results in an `Array`, if `stopAtError` is true, stop at `Error` and pass the error, otherwise save the error in the result array.
 
 ```js
 Action.parallel([ActionA, ActionB])
@@ -283,6 +291,8 @@ actionFoo()
 .next(...)
 .go()
 ```
+
+Since generator can reuse its executing context, it's faster than splitting them into several functions and connect them with `next`, so use `co` if you don't need too much modularity, see [Benchmark](https://github.com/winterland1989/Action.js/wiki/Benchmark). 
 
 Extras
 ======
