@@ -168,7 +168,7 @@ Promise.retry(3, function(){
 })
 ```
 
-Now it's clear, you can't retry a `Promise`, since a `Promise` just resolve once, you have no way to reuse it, so we use a `PromiseFn()` to make a new `Promise` everytime.  This means every retry you have to creating a internal state, array, etc and throw them away when they finish.
+Now it's clear, you can't retry a `Promise`, since a `Promise` just resolve once, you have no way to reuse it, so we use a `PromiseFn()` to make a new `Promise` everytime.  This means every retry you have to creating a internal state, array, etc and throw them away when they finish, **instead of focusing on the value produced in the future by action like `Promise`, `Action` focus on the action itself, `then` provided a way to save callbacks before action finishes, while `next` provided a way to compose a callback with previous continuation and produced a new continuation waiting for next callback**.
 
 That's why i seperate `Action.freeze`, most of the time, you don't need such a strict behavior, all you want is building a callback chain with proper error handling. So with `Action`:
 
@@ -176,7 +176,7 @@ That's why i seperate `Action.freeze`, most of the time, you don't need such a s
 
 + You can run any times you want, you can even return `Action` itself inside its `next` to do recursive action.
 
-+ With `Action.freeze`, you get both of the world.
++ With `Action.freeze`, you get both of the world, `Action` is strictly powerful than `Promise` because we can implement `Promise` semantics on top of `Action`, but we can't do other way around. 
 
 Different cost
 --------------
