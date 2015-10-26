@@ -127,7 +127,6 @@ Action.freeze
 // freeze return a new Action
 // but if a frozen Action are fire with `go` or `_go`
 // the frozen Action's handler will be returned
-```
 
 Action.join
 Action.parallel
