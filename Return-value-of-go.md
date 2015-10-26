@@ -129,23 +129,16 @@ Action.freeze
 // the frozen Action's handler will be returned
 ```
 
-Other combinators (parallel, join, retry...) will lost the handlers or return the last handler, so you must wrap your handler inside an `Action` like this:
+Action.join
+Action.parallel
+Action.race
+// return an Array of cancel handlers
 
-```js
-ActionWrapper1 = new Action(function(cb){
-    var h1 = actionFoo1.go(cb);
-    ... // use h1 to deal with your cancellation logic here
-    ... // remember to call cb() after you cancel actionFoo1
-    ... // because we're going to use parallel not race
-});
-ActionWrapper2 = new Action(function(cb){
-    var h2 = actionFoo2.go(cb);
-    ... // use h2 to deal with your cancellation logic here
-    ... // same as above
-});
 
-Action.parallel([ActionWrapper1, ActionWrapper2])
-.go(...)
+Action.retry
+Action.repeat
+Action.sequence
+// return the first action's cancel handlers
 ```
 
 Use `Action` as a composition tool
