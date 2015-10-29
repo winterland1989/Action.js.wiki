@@ -5,7 +5,7 @@ Sometimes human's input are the async action we want to deal with, for example w
 
 + [single/double click](https://jsbin.com/nateniyola/1/edit?html,js,console,output)
 
-+ [multiple validation](https://jsbin.com/losebiceli/1/edit?html,js,console,output)
++ [form validation](https://jsbin.com/yigoyupezo/2/edit?html,js,output)
 
 `Action`'s solution to these problems are *signal and pump*:
 
