@@ -1,7 +1,11 @@
 Action.signal
 -------------
 
-Sometimes human's input are the async action we want to deal with, for example when you want to validate a large form, or write a interactive game, `Action` provide a very elegant solution to these problems with signal and pump:
+Sometimes human's input are the async action we want to deal with, for example when you want to validate a large form, or write a interactive game, take a few example on sbin:
+
+[single/double click](https://jsbin.com/nateniyola/1/edit?html,js,console,output)
+
+`Action` provide a very elegant solution to these problems with signal and pump:
 
 ```js
 var Action.signal = new Action(function(cb){
