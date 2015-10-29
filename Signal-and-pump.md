@@ -1,7 +1,7 @@
 Action.signal
 -------------
 
-What if human's input are the async action we want to deal with? for example you want to validate a form with different conditions, and the form will pass validation only when each field passed. Unlike most async solutions which are focus on data processing, `Action` have a very elegant solution to that a problem too:
+Sometimes human's input are the async action we want to deal with, for example when you want to validate a large form, or write a interactive game, `Action` provide a very elegant solution to these problems with signal and pump:
 
 ```js
 var Action.signal = new Action(function(cb){
@@ -9,7 +9,7 @@ var Action.signal = new Action(function(cb){
 })
 ```
 
-This's the core of a signal, it's a special `Action` which never call the `cb`, instead it return `cb` directly. What does that suppose to mean?
+This's the core of a signal, it's a special `Action` which never call the `cb`, instead it return `cb` directly. Let see it's in action:
 
 ```js
 var logSignal = Action.signal
@@ -25,7 +25,7 @@ var logSignal = Action.signal
 var logPump = logSignal.go()
 ```
 
-Make sure you read [Return value of go](https://github.com/winterland1989/Action.js/wiki/Return-value-of-go) before! we use *pump* to mark the return value of firing a signal. It's easy to see `logPump` above is just a function composed by `guard` and `next`, it's equivalent to:
+Make sure you read [Return value of go](https://github.com/winterland1989/Action.js/wiki/Return-value-of-go), when you fired a signal with `go`, you get a *pump* back, which is the callback chain you built with `next`, `guard`. It's easy to see `logPump` above is equivalent to:
 
 ```js
 function(data){
@@ -39,7 +39,7 @@ function(data){
 }
 ```
 
-Here we skip the `instanceof Action` stuff, actually you can return an `Action` inside `next` and `guard`, because a signal is just an `Action`, any `Action`s can be easily composed into a signal. Now you can pump a value to the signal using `logPump` anywhere you want:
+Note we skip the `instanceof Action` stuff, Now let pump a value into it:
 
 ```js
 logPump('hello world')
@@ -49,7 +49,7 @@ logPump(new Error('damn'))
 // damn
 ```
 
-If you want to sent a value to backend to do validation, just wrap the validation inside an `Action` like this:
+If you want to sent a value to backend to do validation, just return a validation `Action` inside `next`:
 
 ```js
 var logSignal = Action.signal
@@ -62,7 +62,13 @@ var logSignal = Action.signal
 });
 ```
 
-The intereting thing about signal is that, it's an `Action` never fired unless we pump something into it, so it gives controll back to us, it can be fired multiple times, so we have some special combinators for signals:
+Since a signal is just an `Action`, any `Action` can be easily composed into a signal, and you can connect one signal to another signal's pump like this:
+
+```js
+composedSignal = signalOne.next(signalTwo.go())
+``` 
+
+Another intereting thing about signal is, it's an `Action` never fired unless we pump something into it, so now controll comes back to us, it can be fired multiple times, so we have a special combinator for signals:
 
 ```js
 var pumps = Action.fuseSignal([ logSignal, logSignal ])
@@ -84,4 +90,4 @@ setTimeout(pumps[1], 3000, new Error 'testError');
 // true, false
 ```
 
-This combinator combine an Array of signals into one, and you got a pumps array using `go`, now only if you pumped all the pumps, the composed signal will be pumped. It's different to `Action.all` in that since user now have full controll of pumps, fused signal will be pumped everytime if you continue pumping value into it after all pumps have been pumped. 
+This combinator combine an Array of signals into one, and you got a pumps array using `go`, now only if you pumped all the pumps, the composed signal will be pumped. It's different to `Action.all`, after all pumps have been pumped, fused signal will be continue pumped everytime you pump a value into it.
