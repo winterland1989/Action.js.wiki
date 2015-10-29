@@ -10,7 +10,7 @@ function Action(go){
 }
 ```
 
-This is the constructor of `Action` which wrap an sync or async action inside, the `go` should be a function that wait for a `cb`, aka. a continuation, inside this continuation you should call `cb` with a value or an `Error` sync or async, single or multiply times, these values will be passed to downstream when `Action` are fired, sync or async, single or multiply times.
+This is the constructor of `Action` which wrap an sync or async action inside, the `go` should be a function that wait for a `cb`, aka. a continuation, inside this continuation you should call `cb` with a value or an `Error` sync or async **one time**, these values will be passed to downstream when `Action` are fired, sync or async, single or multiply times.
 
 ```js
 var Action = require('action-js');
@@ -31,7 +31,7 @@ var readFileAction = new Action(
 
 Action._go(cb :: a -> b)
 ------------------------
-`_go` is the async action wrapped inside the Action, fire an `Action` immediately by passing a `cb` to it, it will not delayed to next tick, `cb` will receive the value produced by `Action`, sync or async, single or multiple times, no matter it's a `Error` or not.
+`_go` is the async action wrapped inside the Action, fire an `Action` immediately by passing a `cb` to it, it will not delayed to next tick, `cb` will receive the value produced by `Action`, sync or async **one time**, no matter it's a `Error` or not.
 
 If the continuation has a return value, it will be returned immediately, please check [Return value of `go`](https://github.com/winterland1989/Action.js/wiki/Return-value-of-go).
 
@@ -293,6 +293,51 @@ actionFoo()
 ```
 
 Since generator can reuse its executing context, it's faster than splitting them into several functions and connect them with `next`, so use `co` if you don't need too much modularity, see [Benchmark](https://github.com/winterland1989/Action.js/wiki/Benchmark). 
+
+Signal
+======
+
+Action.signal :: Action
+-----------------------
+This's a very special `Action`, when a signal fired, instead of passing value to downstream, it directly return the callback chain, so you can manually fire it with a value, let's call the return value of signal's `go` a pump.
+
+```js
+testSignal = Action.signal
+.guard(function(err){
+    console.log('fail: ' + err.message);
+})
+.next(function(data){
+    console.log('ok: ' + data);
+})
+
+testPump = testSignal.go();
+
+// now you can manually fire the `testSignal` anytime you want
+testPump('hey');
+// ok: hey
+testPump(new Error('you'));
+// fail: you
+```
+
+Action.fuseSignal(signals :: Action, fireAtError :: Boolean = false)
+--------------------------------------------------------------------
+
+This function fuse an array of actions, after each of the signal is pumped, the whole Action will be continue.
+
+```js
+var pumps = Action.fuseSignal([ logSignal, logSignal ])
+.next(function(data){
+    console.log(data[0], data[1]);    
+})
+.go()
+
+setTimeout(pumps[0], 100, 'foo'); 
+setTimeout(pumps[1], 1000, 'bar');
+
+// after 100ms, 'foo' will be logged.
+// after 1000ms, 'bar' will be logged.
+// after 'bar' was logged, true, true will also be logged.
+```
 
 Extras
 ======
