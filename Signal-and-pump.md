@@ -5,7 +5,7 @@ Sometimes human's input are the async action we want to deal with, for example w
 
 + [single/double click](https://jsbin.com/nateniyola/1/edit?html,js,output)
 
-+ [form validation](https://jsbin.com/rujitikiza/3/edit?html,js,output)
++ [form validation](https://jsbin.com/niwuvirune/1/edit?html,js,output)
 
 `Action`'s solution to these problems are *signal and pump*:
 
@@ -96,4 +96,4 @@ setTimeout(pumps[1], 3000, new Error 'testError');
 // true, false
 ```
 
-This combinator combine an Array of signals into one, and you got a pumps array using `go`, now only if you pumped all the pumps, the composed signal will be pumped. It's different to `Action.all`, after all pumps have been pumped, fused signal will be continue pumped everytime you pump a value into it.
+This combinator combine an Array of signals into one, and you got a pumps array using `go`, now only if you pumped all the pumps, the composed signal will be pumped. It's different to `Action.all`, after all pumps have been pumped, fused signal will be continue pumped everytime you pump a value into it. If you enable second parameter, `Action.fuseSignal` behaviour like a validator, which any error will be report and only after all results are not errors, action will continue. check the [form validation demo](https://jsbin.com/niwuvirune/edit?html,js,output).
