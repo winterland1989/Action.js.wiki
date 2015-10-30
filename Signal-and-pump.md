@@ -15,7 +15,7 @@ var Action.signal = new Action(function(cb){
 })
 ```
 
-This's the all the code of a signal, it's a special `Action` which never call the `cb`, instead it return `cb` directly. Let see it's in action:
+That's all the code of signal! it's just a special `Action` which never call the `cb`, instead it return `cb` directly. Let see it's in action:
 
 ```js
 var logSignal = Action.signal
@@ -31,7 +31,7 @@ var logSignal = Action.signal
 var logPump = logSignal.go()
 ```
 
-Make sure you read [Return value of go](https://github.com/winterland1989/Action.js/wiki/Return-value-of-go), when you fired a signal with `go`, you get a *pump* back, which is the callback chain you built with `next`, `guard`. It's easy to see `logPump` above is equivalent to:
+Make sure you read [Return value of go](https://github.com/winterland1989/Action.js/wiki/Return-value-of-go), when you fired a signal with `go`, you get a *pump* back, which is the callback chain you built with `next` and `guard`. It's easy to see `logPump` above is equivalent to:
 
 ```js
 function(data){
