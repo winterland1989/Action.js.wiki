@@ -1,4 +1,9 @@
 [Core functions](#core-functions)
+[Safety](#safety)
+[Helpers to compose `Action`](#helpers-to-compose-action)
+[Signal](#signal)
+[Extras](#extras)
+
 
 Core functions
 ==============
