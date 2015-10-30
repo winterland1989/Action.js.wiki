@@ -3,7 +3,7 @@ Action.signal
 
 Sometimes human's input are the async action we want to deal with, for example when you want to validate a large form, or write a interactive game, take a few examples on jsbin:
 
-+ [single/double click](https://jsbin.com/nateniyola/1/edit?html,js,console,output)
++ [single/double click](https://jsbin.com/nateniyola/1/edit?html,js,output)
 
 + [form validation](https://jsbin.com/yigoyupezo/2/edit?html,js,output)
 
