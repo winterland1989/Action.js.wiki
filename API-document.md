@@ -319,7 +319,7 @@ testPump(new Error('you'));
 // fail: you
 ```
 
-Action.fuseSignal(signals :: Action, fireAtError :: Boolean = false)
+Action.fuseSignal(signals :: [Action], fireAtError :: Boolean = false)
 --------------------------------------------------------------------
 
 This function fuse an array of actions, after each of the signal is pumped, the whole Action will be continue.
