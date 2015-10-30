@@ -1,15 +1,18 @@
-[Core functions](#core-functions)
-[Safety](#safety)
-[Helpers to compose `Action`](#helpers-to-compose-action)
-[Signal](#signal)
-[Extras](#extras)
++ [Core functions](#core-functions)
++ [Safety](#safety)
++ [Helpers to compose `Action`](#helpers-to-compose-action)
++ [Signal](#signal)
++ [Extras](#extras)
 
 
 Core functions
 ==============
 
-function Action(go :: cb -> a)
+function Action(go)
 ------------------------------
++ param
+    + go :: a function which take a callback `cb`, aka. a continuation.
++ return :: an `Action` instance
 
 ```js
 function Action(go){
@@ -36,8 +39,12 @@ var readFileAction = new Action(
 );
 ```
 
-Action._go(cb :: a -> b)
+Action._go(cb)
 ------------------------
++ param
+    + cb :: a function which process upstream value and return a value or an `Action` to downstream.
++ return :: depending on action's continuation function's return value, such as a timer id, or a xhr object, it can be use to cancel the underline action, or trace progress.
+
 `_go` is the async action wrapped inside the Action, fire an `Action` immediately by passing a `cb` to it, it will not delayed to next tick, `cb` will receive the value produced by `Action`, sync or async **one time**, no matter it's a `Error` or not.
 
 If the continuation has a return value, it will be returned immediately, please check [Return value of `go`](https://github.com/winterland1989/Action.js/wiki/Return-value-of-go).
@@ -54,12 +61,17 @@ readFileAction._go(function(data){
 
 Action.prototype.go(cb :: a -> b)
 ---------------------------------
++ param
+    + cb :: a function to process upstream value, you can omit this param, if upstream value is an `Error`, it will be thrown.
++ return :: same as `_go`
+
 Fire an `Action` with given `cb`, `cb` will receive the value produced by `Action` only if it's not an `Error`, otherwise the `Error` will be thrown, leave `cb` empty to ignore the value(but an `Error` will still be throw), the `Error` is thrown asynchronously, so you can't use normal `catch` to catch it, put a `guard` before `go` instead, see below.
 
 If the continuation has a return value, it will be returned immediately, please check [Return value of `go`](https://github.com/winterland1989/Action.js/wiki/Return-value-of-go).
 
 Action.prototype._next(cb)
 --------------------------
+
 Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action`, no matter it's an `Error` or not, the return value of `cb` will be pass to downstream, you can return an `Action` inside `cb` to insert a new async action into the chain.
 
 ```js
