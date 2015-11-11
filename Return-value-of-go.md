@@ -34,8 +34,12 @@ Action.prototype.go = function(cb) {
     return this._go(function(data) {
         if (data instanceof Error) {
             throw data;
-        } else if (cb != null) {
-            return cb(data);
+        } else {
+            if (cb != null) {
+                return cb(data);
+            } else {
+                return data;    
+            }
         }
     });
 };
@@ -149,8 +153,24 @@ Since the `go` return what the underline action return, we can use `Action` to c
 Action.wrap(3)
 .next(function(x){return x+1;})
 .next(function(x){return x*x;})
-.go(function(x){return x;})
+._go(function(x){return x;})
 // 16
 ```
 
-If you familiar with haskell, you know the trick to extra value from `Cont` monad using `id` function, here we do the same thing, `function(x){return x;}` is the id function in javacript, we use it to extract final value of the whole function chain.
+If you familiar with haskell, you know the trick to extra value from `Cont` monad using `id` function, here we do the same thing, `function(x){return x;}` is the id function in javacript, we use it to extract final value of the whole function chain. Actually you don't have to supply a this callback if you use `go`, because `go` default to this id function when `cb` doesn't exist.
+
+If you want to save the composed function instead of feeding value to it now, you can use `Action.signal`:
+
+```js
+var test = Action.signal
+.next(function(x){return x+1;})
+.next(function(x){return x*x;})
+.go()
+
+test(3)
+// 16
+test(4)
+// 25
+```
+
+You can read more about signal in [signal and pump](https://github.com/winterland1989/Action.js/wiki/Signal-and-pump).
