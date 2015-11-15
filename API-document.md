@@ -2,7 +2,7 @@
 + [Safety](#safety)
 + [Helpers to compose `Action`](#helpers-to-compose-action)
 + [Signal](#signal)
-+ [Node.js Helper](#node.js-helper)
++ [Node.js Helper](#nodejs-helper)
 
 Core functions
 ==============
