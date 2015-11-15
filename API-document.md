@@ -357,4 +357,3 @@ readFileAction('data.txt', {encoding: 'utf8'})
 });
 
 ```
-```
