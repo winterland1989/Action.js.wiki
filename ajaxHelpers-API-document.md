@@ -1,9 +1,12 @@
-Action.param(paramObj)
-----------------------
+buildParam(paramObj)
+--------------------
+
 Convert an object to a query string, for adding param to url.
 
 ```js
-var param = Action.param({
+AH = require('ajaxHelpers.js');
+
+var param = AH.buildParam({
     uid: 1
 ,   posts:[
         'foo'
@@ -17,8 +20,25 @@ var param = Action.param({
 //decodeURIComponent(param) == "uid=1&posts[0]=foo&posts[1]=bar&test[foo]=bar"
 ```
 
-Action.jsonp(opts)
-------------------
+parseParam(paramString)
+----------------------
+
+Parse a parameter string into a object.
+
+```js
+AH.parseParam('?a=2&b=3&a=4')
+// { a: [ '2', '4' ], b: '3' }
+AH.parseParam('a=3&b=&c=5')
+// { a: '3', b: '', c: '5' }
+```
+
+parseCurrentParam()
+-------------------
+
+Parse current browser's `window.location.search`.
+
+jsonp(opts)
+-----------
 Make a JSON with Padding request, if failed, error 'REQUEST_ERROR: error when making jsonp request' will be passed on, opts format:
 
 ```js
@@ -32,10 +52,10 @@ Make a JSON with Padding request, if failed, error 'REQUEST_ERROR: error when ma
 }
 ```
 
-When `jsonp` `Action` fired with `go`, the script tag are returned(will be removed from DOM after request finish).
+When a `jsonp` `Action` fired with `go`, the script tag are returned(will be removed from DOM after request finish).
 
 ```js
-var script = Action.jsonp({
+var script = AH.jsonp({
   url: 'http://jsonplaceholder.typicode.com/posts?' + Action.param({
     userId: 2
   })
@@ -48,7 +68,7 @@ var script = Action.jsonp({
 
 Since the data are already deserialized via the Padding part of JSON with Padding, the data should be a javascript value.
 
-Action.ajax(opts)
+ajax(opts)
 -----------------
 Make an AJAX request, opts format:
 
@@ -85,7 +105,7 @@ Without setting `responseType`, response are passed as string as it is, so deser
 
 ```js
 // send data with urlencoded string
-var xhr = Action.ajax({
+var xhr = AH.ajax({
     method: 'POST',
     url: 'http://jsonplaceholder.typicode.com/posts',
     data: Action.param({
@@ -100,7 +120,7 @@ var xhr = Action.ajax({
 });
 
 // send object with json
-var xhr = Action.ajax({
+var xhr = AH.ajax({
     method: 'POST',
     url: 'http://jsonplaceholder.typicode.com/posts',
     data: {
@@ -119,7 +139,7 @@ var xhr = Action.ajax({
 var f = new FormData();
 var f.append('username', 'Chris');
 
-var xhr = Action.ajax({
+var xhr = AH.ajax({
     method: 'POST',
     url: 'http://jsonplaceholder.typicode.com/posts',
     data: f,
@@ -128,3 +148,4 @@ var xhr = Action.ajax({
 }).go(function(data) {
     console.log(data);
 });
+```
