@@ -16,8 +16,8 @@ var param = AH.buildParam({
         foo: 'bar'    
     }
 })
-//param == "uid=1&posts%5B0%5D=foo&posts%5B1%5D=bar&test%5Bfoo%5D=bar"
-//decodeURIComponent(param) == "uid=1&posts[0]=foo&posts[1]=bar&test[foo]=bar"
+//param == "uid=1&posts=foo&posts=bar&test%5Bfoo%5D=bar"
+//decodeURIComponent(param) == "uid=1&posts=foo&posts=bar&test[foo]=bar"
 ```
 
 parseParam(paramString)
