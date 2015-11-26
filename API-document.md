@@ -200,10 +200,10 @@ Action.parallel([ActionA, ActionB], true)
 .go()
 ```
 
-Action.join(action1 :: Action, action2 :: Action, cb :: (a, b) -> c)
+Action.join(action1 :: Action, action2 :: Action, cb :: (a, b) -> c, stopAtError = false)
 --------------------------------------------------------------------
 
-This is a lightweight version of `parallel` for running two `Action`s together, the `cb` will receive two results from `action1` and `action2`, the results may be `Error`s, so guard them if you must.
+This is a lightweight version of `parallel` for running two `Action`s together, the `cb` will receive two results from `action1` and `action2`, if you don't set `stopAtError` to `true`, the results may contain `Error`s, so guard them if you must.
 
 ```js
 Action.parallel(ActionA, ActionB, function(data0, data1){
