@@ -10,7 +10,7 @@ Core functions
 function Action(go)
 ------------------------------
 
-This is the constructor of `Action` which wrap an sync or async action inside, the `go` should be a function that wait for a `cb`, aka. a continuation, inside this continuation you should call `cb` with a value or an `Error` sync or async **one time**, these values will be passed to downstream when `Action` are fired, sync or async, single or multiply times.
+This is the constructor of `Action` which wrap an sync or async action inside, the `go` should be a function that wait for a `cb`, aka. a continuation, inside this continuation you should call `cb` with a value or an `Error` sync or async **one time**, these values will be passed to downstream when `Action` are fired, sync or async.
 
 ```js
 var Action = require('action-js');
