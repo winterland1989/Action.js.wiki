@@ -108,7 +108,7 @@ Without setting `responseType`, response are passed as string as it is, so deser
 var xhr = AH.ajax({
     method: 'POST',
     url: 'http://jsonplaceholder.typicode.com/posts',
-    data: Action.param({
+    data: AH.buildParam({
       what: 3
     })
 })
