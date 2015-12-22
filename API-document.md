@@ -221,6 +221,10 @@ Action.sequence(actions :: [Action], stopAtError = false :: Boolean)
 --------------------------------------------------------------------
 Run action in `actions` array in sequence and collect results in an `Array`, if `stopAtError` is true, stop at `Error` and pass the error, otherwise save the error in the result array.
 
+Action.throttle(actions :: [Action], limit :: Int, stopAtError = false :: Boolean)
+--------------------------------------------------------------------
+Run action in `actions` array with maximum running number of `limit`, if `stopAtError` is true, stop at `Error` and pass the error, otherwise save the error in the result array. This function can be used to control degree of parallelism, and `sequence/parallel` are implemented by it.
+
 Action.co(genFn :: GeneratorFunction)
 --------------------------------------------------------------------
 Use generator function to chain action in a more imperative way, inside the generator function, you can wait an `Action`'s value using `yield`:
