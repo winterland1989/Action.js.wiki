@@ -82,7 +82,7 @@ Action.prototype.next(cb :: a -> b)
 -----------------------------------
 Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action` **only if it's not an `Error`**, the return value of `cb` will be pass to downstream, you can return an `Action` inside the `cb` to insert a new async action.
 
-Action.prototype.guard([prefix :: String,] cb :: Error -> b)
+Action.prototype.guard([prefix :: String,] cb :: (e :: Error) -> b)
 ----------------------------------------
 Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action` **only if it's an `Error`**,  and the return value of `cb` will be pass to downstream, you can return an `Action` inside the `cb` to insert a new async action.
 
