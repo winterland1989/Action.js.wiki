@@ -82,9 +82,17 @@ Action.prototype.next(cb :: a -> b)
 -----------------------------------
 Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action` **only if it's not an `Error`**, the return value of `cb` will be pass to downstream, you can return an `Action` inside the `cb` to insert a new async action.
 
-Action.prototype.guard(cb :: Error -> b)
+Action.prototype.guard([prefix :: String,] cb :: Error -> b)
 ----------------------------------------
 Return an new `Action` with given `cb` added to the chain, `cb` will receive the value produced by original `Action` **only if it's an `Error`**,  and the return value of `cb` will be pass to downstream, you can return an `Action` inside the `cb` to insert a new async action.
+
+If you pass an `prefix` String before `cb`, then `Error` caught by `guard` will be filtered by following condition:
+
+```js
+error.message.indexOf(prefix) === 0
+```
+
+So you can use use `prefix` to guard certain kind of `Error`, other `Error`s will flow to downstream.
 
 Safety
 ======
