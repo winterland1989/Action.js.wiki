@@ -111,7 +111,7 @@ You can also use a default value as first parameter for failure instead an `Erro
 
 Action.safeRaw(fn :: a -> b)
 ----------------------------
-Return a function that will run fn and return its result if no `Error` occured, otherwise return error.
+Return a function that will run fn and return its result if no `Error` occured, otherwise return the error.
 
 Helpers to compose `Action`
 ===========================
