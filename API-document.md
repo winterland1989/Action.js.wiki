@@ -97,7 +97,7 @@ So you can use use `prefix` to guard certain kind of `Error`, other `Error`s wil
 Safety
 ======
 
-Action.safe(err :: Error, fn :: a -> b)
+Action.safe(err :: Error | Default , fn :: a -> b)
 ---------------------------------------
 Return a function that will run fn and return its result if no `Error` occured, otherwise return `err`.
 
@@ -106,6 +106,8 @@ var FuncMayReturnErr = Action.safe( (new Error 'Error: custom error'), FuncMayTh
 FuncMayReturnErr(params);
 // If FuncMayThrowErr(params) throw error, we return Error 'Error: custom error'
 ```
+
+You can also use a default value as first parameter for failure instead an `Error` instance, this default value will be pass to downstream and processed by following `next`. **This function is recommended over `try..catch` because it can minimize V8 `try..catch` overhead.**
 
 Action.safeRaw(fn :: a -> b)
 ----------------------------
